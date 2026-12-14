@@ -46,7 +46,11 @@ Two layers, in this order, so the first needs nothing new from hikap:
    `qt/set!` so state (text, focus) survives. All widget calls must run on
    the GUI thread (`qt/gui`).
 
-Open design question for layer 2: cljn-qt already has a reconciler
+Implemented as `hikap/src/kmet/hikap/qt.jank` (kmetia-rfa.6): it reuses
+cljn-qt's `create!`/`update-props!` and hikap's diff, so there is one
+reconciler per tree. Test: `bb native-qt` (offscreen; not in `bb native`).
+
+Original open question for layer 2: cljn-qt already has a reconciler
 (`ui/mount!`). The hikap backend either delegates to it (fewer lines, two
 reconcilers) or implements `:lens` and `:apply` itself (one engine, shared
 refs/with-let/track semantics). The demo (kmetia-rfa.6) decides.

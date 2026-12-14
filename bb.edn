@@ -29,5 +29,7 @@
                                              ["sklop" "src:test:../srce/src:../host/src" "test/run.jank"]]]
                     (println "Testing" (str dir "/" runner))
                     (shell {:dir dir} "timeout" "120" jank "--module-path" path "run" runner)))}
+  native-qt {:doc "Run the hikap Qt backend test offscreen (needs Qt 6 Widgets and ../cljn-qt; not part of `bb native`)"
+             :task (shell {:dir "hikap"} "test/run_qt.sh")}
   baseline {:doc "Run the srce and sklop regression suites with local sibling sources"
             :task (shell "bb" "-cp" "srce/src:srce/test:host/src:sklop/src:sklop/test" "scripts/baseline.bb")}}}
