@@ -1,0 +1,2 @@
+(prn (deref (promise) 10 :timeout))   ; Clojure: :timeout
+(prn (deref (delay :v) 10 :timeout))  ; Clojure: :v
