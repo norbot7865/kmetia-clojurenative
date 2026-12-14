@@ -1,0 +1,3 @@
+(def gate (promise))
+(def blocked (future (deref gate)))
+(println "body done")

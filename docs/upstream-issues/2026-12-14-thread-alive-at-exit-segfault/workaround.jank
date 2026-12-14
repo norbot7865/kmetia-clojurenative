@@ -1,0 +1,6 @@
+(cpp/raw "#include <cstdio>\n#include <cstdlib>")
+(def gate (promise))
+(def blocked (future (deref gate)))
+(println "body done")
+(cpp/std.fflush cpp/nullptr)
+(cpp/std._Exit 0)
