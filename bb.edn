@@ -15,6 +15,8 @@
                                              ["net" "src:test" "test/native_json.jank"]
                                              ["net" "src:test:../host/src" "test/native_http.jank"]
                                              ["net" "src:test:../host/src" "test/native_sse.jank"]
+                                             ["net" "src:test:../host/src" "test/native_jsonrpc.jank"]
+                                             ["mcp" "src:test:../net/src:../host/src" "test/native_stdio.jank"]
                                              ["ai" "src:../net/src:../host/src:test" "test/native_sse.jank"]
                                              ["ai" "src:../net/src:../host/src:test" "test/native_provider.jank"]
                                              ["kmet-agent" "modules/app/src:../srce/src:../host/src:../net/src:../ai/src" "modules/app/src/kmet/app/native_print.jank"]
