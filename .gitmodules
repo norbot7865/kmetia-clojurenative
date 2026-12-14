@@ -1,0 +1,40 @@
+[submodule "ai"]
+	path = ai
+	url = https://github.com/norbot7865/ai.git
+	branch = clojurenative
+[submodule "hikap"]
+	path = hikap
+	url = https://github.com/norbot7865/hikap.git
+	branch = clojurenative
+[submodule "host"]
+	path = host
+	url = https://github.com/norbot7865/host.git
+	branch = clojurenative
+[submodule "kmet-agent"]
+	path = kmet-agent
+	url = https://github.com/norbot7865/kmet-agent.git
+	branch = clojurenative
+[submodule "loader"]
+	path = loader
+	url = https://github.com/norbot7865/loader.git
+	branch = clojurenative
+[submodule "mcp"]
+	path = mcp
+	url = https://github.com/norbot7865/mcp.git
+	branch = clojurenative
+[submodule "net"]
+	path = net
+	url = https://github.com/norbot7865/net.git
+	branch = clojurenative
+[submodule "reakt"]
+	path = reakt
+	url = https://github.com/norbot7865/reakt.git
+	branch = clojurenative
+[submodule "sklop"]
+	path = sklop
+	url = https://github.com/norbot7865/sklop.git
+	branch = clojurenative
+[submodule "srce"]
+	path = srce
+	url = https://github.com/norbot7865/srce.git
+	branch = clojurenative
