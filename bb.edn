@@ -9,6 +9,7 @@
                                              ["host" "src:test" "test/native_edn_store.jank"]
                                              ["host" "src:test" "test/native_concurrent.jank"]
                                              ["host" "src:test" "test/native_process.jank"]
+                                             ["host" "src:test" "test/native_exit.jank"]
                                              ["loader" "src:test" "test/native_core.jank"]
                                              ["loader" "src:test" "test/native_loader.jank"]
                                              ["loader" "src" "test/native_fresh_load.jank"]
