@@ -2,7 +2,24 @@
 
 This project pins the [kmetia](https://github.com/kmetia) application and library ports to ClojureNative (jank). It contains the porting plans, cross-repository tests and upstream issue reproductions. The implementation lives in ten Git submodules on the `clojurenative` branches of [norbot7865's forks](https://github.com/norbot7865).
 
-**Status:** the native agent demo runs a tool round trip against a local fixture. It is not yet a replacement for the production `kmet-agent` CLI. See the [application roadmap](porting-kmet-agent-plan.md), [platform plan](porting-plan.md) and [Qt backend notes](docs/native-ui-backend.md).
+## Port status
+
+The native libraries support a headless demo that calls a tool and returns its result to a local test provider. **The production `kmet-agent` CLI does not yet run on ClojureNative.**
+
+| Repository | What runs on ClojureNative | Status |
+|---|---|---|
+| [srce](https://github.com/norbot7865/srce/tree/clojurenative) | Plugin kernel, service injection, events and effect cleanup | Ported |
+| [sklop](https://github.com/norbot7865/sklop/tree/clojurenative) | Declarative plugin composition, profiles and patches | Ported |
+| [host](https://github.com/norbot7865/host/tree/clojurenative) | Filesystem, EDN storage, processes, queues, deadlines and Base64 | Core services ported |
+| [loader](https://github.com/norbot7865/loader/tree/clojurenative) | Native code loading and fresh namespace loads | Agent extension integration pending |
+| [net](https://github.com/norbot7865/net/tree/clojurenative) | JSON, curl-backed HTTP/TLS, SSE and JSON-RPC | OAuth and JWT pending |
+| [mcp](https://github.com/norbot7865/mcp/tree/clojurenative) | MCP client over stdio, Streamable HTTP and legacy SSE | OAuth and agent integration pending |
+| [ai](https://github.com/norbot7865/ai/tree/clojurenative) | OpenAI Chat Completions stream parsing, including tool calls | Partial; model selection and provider configuration pending |
+| [reakt](https://github.com/norbot7865/reakt/tree/clojurenative) | Reactive state, reactions and cursors | Ported; reactions require explicit disposal |
+| [hikap](https://github.com/norbot7865/hikap/tree/clojurenative) | Hiccup rendering, component lifecycle and [Qt Widgets backend](docs/native-ui-backend.md) | Qt tested offscreen; Tk deferred |
+| [kmet-agent](https://github.com/norbot7865/kmet-agent/tree/clojurenative) | Tool registry, permission checks, echo and Bash tools, fixed two-turn print demo | Demo only |
+
+**TODO: [Port the kmet-agent application](./porting-kmet-agent-plan.md)** — accept user prompts, connect to a real provider and run a general tool loop. See also the [platform porting plan](porting-plan.md).
 
 ## Checkout
 
