@@ -30,7 +30,15 @@
                                              ["hikap" "src:test:../reakt/src" "test/native_lifecycle.jank"]
                                              ["sklop" "src:test:../srce/src:../host/src" "test/run.jank"]]]
                     (println "Testing" (str dir "/" runner))
-                    (shell {:dir dir} "timeout" "120" jank "--module-path" path "run" runner)))}
+                    (shell {:dir dir} "timeout" "120" jank "--module-path" path "run" runner))
+                  ;; a suite that exits through exit! skips its finally blocks, so
+                  ;; a leaked fixture server shows up here
+                  (let [fixture-re (re-pattern "python3 \\S*fixtures/\\S+\\.py")
+                        strays (->> (clojure.string/split-lines (:out (shell {:out :string} "ps" "-eo" "pid,args")))
+                                    (filter (fn [line] (re-find fixture-re line))))]
+                    (when (seq strays)
+                      (println "Leaked fixture processes:\n" (clojure.string/join "\n" strays))
+                      (System/exit 1))))}
   native-qt {:doc "Run the hikap Qt backend test offscreen (needs Qt 6 Widgets and ../cljn-qt; not part of `bb native`)"
              :task (shell {:dir "hikap"} "test/run_qt.sh")}
   baseline {:doc "Run the srce and sklop regression suites with local sibling sources"
