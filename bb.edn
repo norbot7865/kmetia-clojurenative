@@ -1,5 +1,12 @@
 {:tasks
  {smoke {:doc "Run a fresh ClojureNative process against the shared smoke namespace"
          :task (shell (or (System/getenv "JANK") "jank") "--module-path" "smoke" "run-main" "kmetia.smoke")}
+  native {:doc "Run native kernel, host deadline and composition checks in separate processes"
+          :task (let [jank (or (System/getenv "JANK") "jank")]
+                  (doseq [[path runner] [["srce/src:srce/test" "srce/test/run.jank"]
+                                         ["host/src" "host/test/native.jank"]
+                                         ["sklop/src:sklop/test:srce/src:host/src" "sklop/test/run.jank"]]]
+                    (println "Testing" runner)
+                    (shell "timeout" "60" jank "--module-path" path "run" runner)))}
   baseline {:doc "Run the srce and sklop regression suites with local sibling sources"
             :task (shell "bb" "-cp" "srce/src:srce/test:host/src:sklop/src:sklop/test" "scripts/baseline.bb")}}}

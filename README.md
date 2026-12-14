@@ -23,4 +23,10 @@ Use `jank` on PATH or set `JANK` to the executable path. The tested Linux Nix bu
 bb smoke  # equivalent to jank --module-path smoke run-main kmetia.smoke
 ```
 
-Expected: `ClojureNative smoke passed: :native`. This checks module discovery and reader selection, not kernel compatibility. See [the porting plan](porting-plan.md) and `bd ready -t task` for next steps.
+Expected: `ClojureNative smoke passed: :native`. This checks module discovery and reader selection, not kernel compatibility.
+
+## Native regression tests
+
+`bb native` runs the kernel, host deadline checks and composition suite in separate processes with a 60-second timeout each. It needs the **ported** sibling branches, not the upstream starting points above. Tested local `clojurenative` commits: `srce` f9eabfc, `host` b3acbfa and `sklop` 87cff7c. These commits live in their respective repositories; fetching this workspace alone does not fetch them. Only `monotonic-ms` and `await-all` are implemented in the native host backend.
+
+See [the porting plan](porting-plan.md) and `bd ready -t task` for next steps.
