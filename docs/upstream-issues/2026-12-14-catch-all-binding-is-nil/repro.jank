@@ -1,0 +1,3 @@
+(prn (try (throw (ex-info "boom" {:a 1}))
+          (catch :default e
+            [(type e) (ex-message e)])))

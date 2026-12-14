@@ -29,6 +29,7 @@ Searched on 2026-12-14 in the public tracker at `github.com/clojurenative/clojur
 | Draft | Kind | Overlap found | Recommendation |
 |---|---|---|---|
 | [catch-all-with-finally](2026-12-14-catch-all-with-finally/) | codegen bug | #1009 (implemented catch-all), #345 (try/finally); no existing report | file |
+| [catch-all-binding-is-nil](2026-12-14-catch-all-binding-is-nil/) | silent semantic bug | #1009, #943; the book still says catch-all is unsupported | file |
 | [infinite-loop-in-let-bound-fn](2026-12-14-infinite-loop-in-let-bound-fn/) | codegen bug | none | file |
 | [thread-alive-at-exit-segfault](2026-12-14-thread-alive-at-exit-segfault/) | runtime crash | related: open #854 (exit segfault, avoided with `cpp/exit`); closed #986 and #1141 (future crashes, different trigger) | comment on #854 or file and link to it |
 | [timed-deref-returns-nil](2026-12-14-timed-deref-returns-nil/) | missing feature, silent | none; #841 enabled `realized?` tests only | file |
