@@ -1,0 +1,2 @@
+(require '[clojure.edn :as edn])
+(prn (edn/read-string "{:a 1}"))
