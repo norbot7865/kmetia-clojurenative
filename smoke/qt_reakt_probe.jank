@@ -1,0 +1,17 @@
+(require '[cljn-qt.core :as qt] '[cljn-qt.ui :as ui]
+         '[kmet.reakt.core :as r] '[kmet.hikap.core :as h] '[kmet.hikap.component :as c])
+(def n (atom 0))
+(def label-text (r/derive [n] (fn [x] (str "Count: " x))))
+(qt/run!
+  (fn []
+    (let [win (qt/make :QWidget {:layout :vbox})
+          lbl (qt/make :QLabel {:text (r/deref-ref label-text)} win)
+          btn (qt/make :QPushButton {:text "+1"} win)]
+      (qt/on! btn :clicked (fn [& _] (swap! n inc)))
+      (r/watch-ref label-text :ui (fn [_ _ _ v] (qt/set! lbl :text v)))
+      (qt/show! win)
+      (prn :before (qt/get lbl :text))
+      (swap! n inc)
+      (r/flush!)
+      (prn :after (qt/get lbl :text))
+      (qt/stop!))))
