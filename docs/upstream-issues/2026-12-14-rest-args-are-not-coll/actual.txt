@@ -1,0 +1,7 @@
+macro &body   seq? true coll? false
+apply rest     [true false native_array_sequence]
+fn & rest      [true false native_array_sequence]
+seq of vector  [true true persistent_vector_sequence]
+map lazy       [true true lazy_sequence]
+cons           [true false cons]
+rest           [true true persistent_vector_sequence]
