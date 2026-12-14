@@ -1,0 +1,14 @@
+─ codegen/internal-failure ─────────────────────────────────────────────────────
+error: A cpp_type expression was found during codegen, but that should not be possible.
+
+─────┬──────────────────────────────────────────────────────────────────────────
+     │ ../docs/upstream-issues/2026-12-14-thrown-cpp-type-codegen/repro.jank
+─────┼──────────────────────────────────────────────────────────────────────────
+ 10  │ 
+ 11  │ ;; the same shape through thrown?: codegen internal failure
+ 12  │ (deftest thrown-with-cpp-type
+     │ ^ Found here.
+─────┼──────────────────────────────────────────────────────────────────────────
+  🗎  │ https://book.jank-lang.org/reference/error/codegen/internal-failure.html
+─────┴──────────────────────────────────────────────────────────────────────────
+

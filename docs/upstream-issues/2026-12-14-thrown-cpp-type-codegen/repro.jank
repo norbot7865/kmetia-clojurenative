@@ -1,0 +1,15 @@
+;; (is (thrown? cpp/...)) — the C++ exception type inside clojure.test's
+;; assert-expr expansion — fails codegen, although the same type works in a
+;; hand-written try/catch two lines earlier.
+(require '[clojure.test :as t :refer [deftest is]])
+
+;; hand-written try/catch with the C++ type: fine
+(deftest manual-catch-works
+  (is (try (throw (ex-info "x" {})) false
+           (catch cpp/jank.runtime.object_ref _ true))))
+
+;; the same shape through thrown?: codegen internal failure
+(deftest thrown-with-cpp-type
+  (is (thrown? cpp/jank.runtime.object_ref (throw (ex-info "x" {})))))
+
+(t/run-tests)

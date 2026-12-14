@@ -40,6 +40,7 @@ Searched on 2026-12-14 in the public tracker at `github.com/clojurenative/clojur
 | [regex-quote-escapes](2026-12-14-regex-quote-escapes/) | compatibility, silent | #452 (added regex support); no existing report | file |
 | [clojure-edn-namespace](2026-12-14-clojure-edn-namespace/) | missing namespace | none (#139 is unrelated) | feature request |
 | [json-integer-overflow](2026-12-14-json-integer-overflow/) | silent data loss | #818 and #1123; no existing report | file |
+| [thrown-cpp-type-codegen](2026-12-14-thrown-cpp-type-codegen/) | codegen bug, macro-expansion path | #499 (`cpp/type` at invalid position, same class) | comment on #499 |
 
 These issues need no draft:
 

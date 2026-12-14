@@ -18,6 +18,7 @@
                                              ["ai" "src:../net/src:../host/src:test" "test/native_sse.jank"]
                                              ["ai" "src:../net/src:../host/src:test" "test/native_provider.jank"]
                                              ["kmet-agent" "modules/app/src:../srce/src:../host/src:../net/src:../ai/src" "modules/app/src/kmet/app/native_print.jank"]
+                                             ["hikap" "src:test" "test/native_alias.jank"]
                                              ["sklop" "src:test:../srce/src:../host/src" "test/run.jank"]]]
                     (println "Testing" (str dir "/" runner))
                     (shell {:dir dir} "timeout" "120" jank "--module-path" path "run" runner)))}
