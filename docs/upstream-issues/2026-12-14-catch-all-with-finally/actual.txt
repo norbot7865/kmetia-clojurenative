@@ -1,0 +1,21 @@
+In file included from <<< inputs >>>:1:
+repro.jank:2:1: error: catch-all handler must come last
+    2 | catch(...) {
+      | ^
+error: Parsing failed.
+─ codegen/internal-failure ─────────────────────────────────────────────────────
+error: Unable to compile C++ source.
+
+─────┬──────────────────────────────────────────────────────────────────────────
+     │ repro.jank
+─────┼──────────────────────────────────────────────────────────────────────────
+  3  │        (catch :default _ :caught)
+  4  │        (finally (println "finally"))))
+  5  │ (prn (run #(throw (ex-info "boom" {}))))
+     │      ^ Found here.
+     │ ^ Used here.
+─────┼──────────────────────────────────────────────────────────────────────────
+  🗎  │ https://book.jank-lang.org/reference/error/codegen/internal-failure.html
+─────┴──────────────────────────────────────────────────────────────────────────
+
+exit status: 1

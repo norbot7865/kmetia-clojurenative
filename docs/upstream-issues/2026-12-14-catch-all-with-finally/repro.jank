@@ -1,0 +1,5 @@
+(defn run [f]
+  (try (f)
+       (catch :default _ :caught)
+       (finally (println "finally"))))
+(prn (run #(throw (ex-info "boom" {}))))
