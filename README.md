@@ -5,7 +5,7 @@ Run commands from this directory. The libraries are independent Git checkouts, n
 ```sh
 git clone https://github.com/kmetia/kmet-agent.git
 git -C kmet-agent checkout --detach 2720d56cb58dbe58f74c59a98047ce38dde73f69
-for pair in srce:b3e78d4a70385d71237a517421345cc01ba09c27 host:60fe289c5a8323ad82bebd0581d713b4e56f0dcb sklop:83aa45fcdae75b2b6546878aaf2e2bbeb55a554c; do
+for pair in srce:b3e78d4a70385d71237a517421345cc01ba09c27 host:60fe289c5a8323ad82bebd0581d713b4e56f0dcb loader:051a65af66a2657006730250417b78f55d9355ff sklop:83aa45fcdae75b2b6546878aaf2e2bbeb55a554c; do
   repo=${pair%:*}
   git clone "https://github.com/kmetia/$repo.git" "$repo" && git -C "$repo" switch -c clojurenative "${pair#*:}"
 done
@@ -27,7 +27,7 @@ Expected: `ClojureNative smoke passed: :native`. This checks module discovery an
 
 ## Native regression tests
 
-`bb native` runs the kernel suite, five host suites (deadlines, fs, edn_store, concurrent and process) and the composition suite. Each runs in its own process and repository directory, with a 120-second timeout. It needs the **ported** sibling branches, not the upstream starting points above. Tested local `clojurenative` commits: `srce` f9eabfc, `host` 9046b99 and `sklop` 87cff7c. These commits live in their respective repositories; fetching this workspace alone does not fetch them.
+`bb native` runs the kernel suite, five host suites (deadlines, fs, edn_store, concurrent and process), the loader conformance suite and the composition suite. Each runs in its own process and repository directory, with a 120-second timeout. It needs the **ported** sibling branches, not the upstream starting points above. Tested local `clojurenative` commits: `srce` f9eabfc, `host` 9046b99, `loader` 6d6369a and `sklop` 87cff7c. These commits live in their respective repositories; fetching this workspace alone does not fetch them.
 
 ## Upstream issues
 
