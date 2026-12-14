@@ -1,0 +1,10 @@
+;; jank --module-path src run repro.jank
+(require 'fix.plain)
+(prn :first ((resolve 'fix.plain/f)))
+
+;; Unload: drop the namespace and forget the load, as clojure.tools.namespace does.
+(remove-ns 'fix.plain)
+(swap! @#'clojure.core/*loaded-libs* disj 'fix.plain)
+
+(require 'fix.plain)
+(prn :after-remove ((resolve 'fix.plain/f)))   ; Clojure: 3
