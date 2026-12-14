@@ -10,6 +10,8 @@
                                              ["host" "src:test" "test/native_concurrent.jank"]
                                              ["host" "src:test" "test/native_process.jank"]
                                              ["loader" "src:test" "test/native_core.jank"]
+                                             ["loader" "src:test" "test/native_loader.jank"]
+                                             ["loader" "src" "test/native_fresh_load.jank"]
                                              ["sklop" "src:test:../srce/src:../host/src" "test/run.jank"]]]
                     (println "Testing" (str dir "/" runner))
                     (shell {:dir dir} "timeout" "120" jank "--module-path" path "run" runner)))}

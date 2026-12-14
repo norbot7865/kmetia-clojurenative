@@ -27,7 +27,7 @@ Expected: `ClojureNative smoke passed: :native`. This checks module discovery an
 
 ## Native regression tests
 
-`bb native` runs the kernel suite, five host suites (deadlines, fs, edn_store, concurrent and process), the loader conformance suite and the composition suite. Each runs in its own process and repository directory, with a 120-second timeout. It needs the **ported** sibling branches, not the upstream starting points above. Tested local `clojurenative` commits: `srce` f9eabfc, `host` 9046b99, `loader` 6d6369a and `sklop` 87cff7c. These commits live in their respective repositories; fetching this workspace alone does not fetch them.
+`bb native` runs the kernel suite, five host suites (deadlines, fs, edn_store, concurrent and process), the loader conformance, code-backend and fresh-load suites, and the composition suite. Each runs in its own process and repository directory, with a 120-second timeout. It needs the **ported** sibling branches, not the upstream starting points above. Tested local `clojurenative` commits: `srce` f9eabfc, `host` 9046b99, `loader` 9457baf and `sklop` 87cff7c. These commits live in their respective repositories; fetching this workspace alone does not fetch them.
 
 ## Upstream issues
 
