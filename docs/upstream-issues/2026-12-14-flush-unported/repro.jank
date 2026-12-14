@@ -1,0 +1,2 @@
+(print "no newline")
+(flush)

@@ -1,0 +1,16 @@
+no newline#error {
+ :cause "TODO: port flesh"
+ :data {}
+ :via
+ [{:at ["jank::runtime::ex_info" ".jank-wrapped" 1], :message "TODO: port flesh", :data {}}]
+ :trace
+ [["jank::runtime::ex_info" ".jank-wrapped" 1]
+  ["clojure_core$ex_info_32861_2" ".jank-wrapped" 1]
+  ["clojure_core$flush_34590_0" ".jank-wrapped" 1]
+  ["jank::evaluate::eval" ".jank-wrapped" 1]
+  ["jank::runtime::context::eval_string" ".jank-wrapped" 1]
+  ["jank::runtime::context::eval_file" ".jank-wrapped" 1]
+  ["jank::run" ".jank-wrapped" 1]
+  ["main::$_0::__invoke" ".jank-wrapped" 1]
+  ["jank_init_dynamic" ".jank-wrapped" 1]]}
+exit status: 1
