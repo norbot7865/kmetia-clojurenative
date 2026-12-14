@@ -1,7 +1,7 @@
 {:tasks
  {smoke {:doc "Run a fresh ClojureNative process against the shared smoke namespace"
          :task (shell (or (System/getenv "JANK") "jank") "--module-path" "smoke" "run-main" "kmetia.smoke")}
-  native {:doc "Run native kernel, host, loader and composition suites in separate processes, from each repository"
+  native {:doc "Run native kernel, host, loader, net and composition suites in separate processes, from each repository"
           :task (let [jank (or (System/getenv "JANK") "jank")]
                   (doseq [[dir path runner] [["srce" "src:test" "test/run.jank"]
                                              ["host" "src" "test/native.jank"]
@@ -12,6 +12,7 @@
                                              ["loader" "src:test" "test/native_core.jank"]
                                              ["loader" "src:test" "test/native_loader.jank"]
                                              ["loader" "src" "test/native_fresh_load.jank"]
+                                             ["net" "src:test" "test/native_json.jank"]
                                              ["sklop" "src:test:../srce/src:../host/src" "test/run.jank"]]]
                     (println "Testing" (str dir "/" runner))
                     (shell {:dir dir} "timeout" "120" jank "--module-path" path "run" runner)))}
