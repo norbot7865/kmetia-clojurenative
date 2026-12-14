@@ -1,0 +1,2 @@
+(prn (re-matches #"\Qa.b\E" "a.b"))   ; Clojure: "a.b"
+(prn (re-matches #"\Qa.b\E" "axb"))   ; Clojure: nil
