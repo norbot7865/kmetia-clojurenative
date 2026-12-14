@@ -14,6 +14,7 @@
                                              ["loader" "src" "test/native_fresh_load.jank"]
                                              ["net" "src:test" "test/native_json.jank"]
                                              ["net" "src:test:../host/src" "test/native_http.jank"]
+                                             ["net" "src:test:../host/src" "test/native_sse.jank"]
                                              ["sklop" "src:test:../srce/src:../host/src" "test/run.jank"]]]
                     (println "Testing" (str dir "/" runner))
                     (shell {:dir dir} "timeout" "120" jank "--module-path" path "run" runner)))}
