@@ -1,0 +1,1 @@
+(prn (case 1 1 [1] 2 nil nil))   ; Clojure: [1]
