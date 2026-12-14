@@ -1,0 +1,14 @@
+;; jank --module-path src run repro.jank
+(def allow (atom false))
+
+(prn :catch-object-ref
+     (try (require 'fix.boom) :loaded
+          (catch cpp/jank.runtime.object_ref e [:caught (ex-message e)])
+          (catch :default _ :only-catch-all-matched)))
+(in-ns 'user)
+(prn :left-behind (some? (find-ns 'fix.boom)) (contains? (loaded-libs) 'fix.boom))
+
+;; The cause is fixed; a plain retry should now load the namespace.
+(reset! allow true)
+(require 'fix.boom)
+(prn :after-retry (resolve 'fix.boom/ready))

@@ -1,0 +1,4 @@
+:catch-object-ref :only-catch-all-matched
+:left-behind true true
+:after-retry nil
+exit status: 0

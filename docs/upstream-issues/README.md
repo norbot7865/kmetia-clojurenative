@@ -33,6 +33,7 @@ Searched on 2026-12-14 in the public tracker at `github.com/clojurenative/clojur
 | [case-nil-branches-typed-nil](2026-12-14-case-nil-branches-typed-nil/) | codegen/type bug | related, closed: #1116 (#995, #1025, #1187), #1179; no existing report | file |
 | [infinite-loop-in-let-bound-fn](2026-12-14-infinite-loop-in-let-bound-fn/) | codegen bug | none | file |
 | [thread-alive-at-exit-segfault](2026-12-14-thread-alive-at-exit-segfault/) | runtime crash | related: open #854 (exit segfault, avoided with `cpp/exit`); closed #986 and #1141 (future crashes, different trigger) | comment on #854 or file and link to it |
+| [require-failure-error-ref](2026-12-14-require-failure-error-ref/) | semantic bug | #139 and #616 (module system, closed); no existing report | file |
 | [timed-deref-returns-nil](2026-12-14-timed-deref-returns-nil/) | missing feature, silent | none; #841 enabled `realized?` tests only | file |
 | [flush-unported](2026-12-14-flush-unported/) | missing feature | maybe covered by #638 / #635 checklists (do not list `flush`) | comment on #638 |
 | [regex-quote-escapes](2026-12-14-regex-quote-escapes/) | compatibility, silent | #452 (added regex support); no existing report | file |
