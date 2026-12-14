@@ -43,6 +43,44 @@ A workaround that skips teardown exits with 0:
 
 This workaround is saved as `workaround.jank`.
 
+## Narrowed cause (2026-12-14)
+
+The crash needs the program to exit **while the new thread is still being
+JIT-compiled**. gdb (jank 8 threads, abort variant):
+
+```
+free(): invalid pointer
+#6  clang::IncrementalParser::ParseOrWrapTopLevelDecl()
+#8  clang::Interpreter::ParseAndExecute(llvm::StringRef, clang::Value*)
+#9  jank::jit::processor::eval_string(...)
+#10 jank::runtime::obj::deferred_cpp_function::realize() const
+#11 jank::runtime::obj::deferred_cpp_function::call() const
+#12 std::thread::_State_impl<... jank::runtime::future(...)::$_0>::_M_run()
+```
+
+while thread 1 (main) is already in `llvm::FoldingSetIteratorImpl::advance`
+(LLVM teardown). Two threads use the clang interpreter at once; compare
+the closed #994 "Guard against concurrent access to clang::Interpreter".
+
+Evidence, 10 runs each, exit statuses all 0 unless noted:
+
+| program | result |
+|---|---|
+| `repro.jank` (future blocks on a promise, body returns at once) | 7 of 8 runs 139 |
+| `repro-parked-future.jank` (same, body sleeps 0/50/200/500/1500 ms before returning) | 0 of 50 crash |
+| future delivered and derefed before exit | 0 of 10 crash |
+
+So a thread that is already running and parked is safe at exit in these
+runs; the window is the thread's first-call JIT compile. A workaround that
+avoids it without skipping teardown: wait until the thread has started
+running before returning (kmetia's `kmet.host.concurrent/spawn` now blocks
+on a `started` promise: 0 of 30 crash, versus 23 of 30 before).
+
+This points at the interpreter lock rather than only at the thread-local
+destructor problem of #854, so it may be a separate bug worth its own
+issue. Teardown should either join in-flight JIT work or take the same
+lock the compile takes.
+
 ## Additional context
 
 kmetia's `kmet.host.concurrent` adds `exit!` (which calls `_Exit`) and a `live-workers` count, so tests can wait for workers before returning. A runtime-level option would help: daemon semantics, or joining or cancelling futures before LLVM shutdown.

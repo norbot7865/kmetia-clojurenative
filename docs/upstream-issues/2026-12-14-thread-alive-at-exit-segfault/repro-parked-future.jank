@@ -1,0 +1,5 @@
+(cpp/raw "#include <chrono>\n#include <thread>\nnamespace vb { inline void nap(long long ms) { std::this_thread::sleep_for(std::chrono::milliseconds(ms)); } }")
+(def gate (promise))
+(def blocked (future (deref gate)))
+(cpp/vb.nap 1500)
+(println "B done")
