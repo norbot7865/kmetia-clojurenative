@@ -27,6 +27,10 @@ Expected: `ClojureNative smoke passed: :native`. This checks module discovery an
 
 ## Native regression tests
 
-`bb native` runs the kernel, host deadline checks and composition suite in separate processes with a 60-second timeout each. It needs the **ported** sibling branches, not the upstream starting points above. Tested local `clojurenative` commits: `srce` f9eabfc, `host` b3acbfa and `sklop` 87cff7c. These commits live in their respective repositories; fetching this workspace alone does not fetch them. Only `monotonic-ms` and `await-all` are implemented in the native host backend.
+`bb native` runs the kernel suite, five host suites (deadlines, fs, edn_store, concurrent and process) and the composition suite. Each runs in its own process and repository directory, with a 120-second timeout. It needs the **ported** sibling branches, not the upstream starting points above. Tested local `clojurenative` commits: `srce` f9eabfc, `host` 9046b99 and `sklop` 87cff7c. These commits live in their respective repositories; fetching this workspace alone does not fetch them.
+
+## Upstream issues
+
+[docs/upstream-issues](docs/upstream-issues/README.md) contains ClojureNative bug reports and feature requests found during the port. They are drafts and have not been filed. Each has a reproduction and notes on duplicate searches.
 
 See [the porting plan](porting-plan.md) and `bd ready -t task` for next steps.
