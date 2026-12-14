@@ -15,6 +15,8 @@
                                              ["net" "src:test" "test/native_json.jank"]
                                              ["net" "src:test:../host/src" "test/native_http.jank"]
                                              ["net" "src:test:../host/src" "test/native_sse.jank"]
+                                             ["ai" "src:../net/src:../host/src:test" "test/native_sse.jank"]
+                                             ["ai" "src:../net/src:../host/src:test" "test/native_provider.jank"]
                                              ["sklop" "src:test:../srce/src:../host/src" "test/run.jank"]]]
                     (println "Testing" (str dir "/" runner))
                     (shell {:dir dir} "timeout" "120" jank "--module-path" path "run" runner)))}
