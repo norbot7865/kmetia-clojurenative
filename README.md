@@ -1,0 +1,26 @@
+# kmetia ClojureNative experiments
+
+Run commands from this directory. The libraries are independent Git checkouts, not submodules. To reproduce the starting point in a fresh workspace:
+
+```sh
+git clone https://github.com/kmetia/kmet-agent.git
+git -C kmet-agent checkout --detach 2720d56cb58dbe58f74c59a98047ce38dde73f69
+for pair in srce:b3e78d4a70385d71237a517421345cc01ba09c27 host:60fe289c5a8323ad82bebd0581d713b4e56f0dcb sklop:83aa45fcdae75b2b6546878aaf2e2bbeb55a554c; do
+  repo=${pair%:*}
+  git clone "https://github.com/kmetia/$repo.git" "$repo" && git -C "$repo" switch -c clojurenative "${pair#*:}"
+done
+bb baseline
+```
+
+These revisions match `kmet-agent/deps.edn`. Develop on the library branches, not in the agent pins. To publish changes add your own `fork` remote in the affected library. `bb baseline` uses the working trees (including local edits) and originally passed 70 srce tests / 270 assertions and 15 sklop tests / 55 assertions on Babashka 1.13.229.
+
+## Native smoke test
+
+Use `jank` on PATH or set `JANK` to the executable path. The tested Linux Nix build was `/nix/store/hm5i5irvlvxb81n32wfzn53k9n6hhgfh-jank-git/bin/jank`. Its compiler/runtime `src` tree matches `../clojurenative` revision `15a4be957ebe655fd2ef1b9cc1c8221798c94fdd`.
+
+```sh
+"${JANK:-jank}" check-health
+bb smoke  # equivalent to jank --module-path smoke run-main kmetia.smoke
+```
+
+Expected: `ClojureNative smoke passed: :native`. This checks module discovery and reader selection, not kernel compatibility. See [the porting plan](porting-plan.md) and `bd ready -t task` for next steps.

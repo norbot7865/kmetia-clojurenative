@@ -1,0 +1,5 @@
+{:tasks
+ {smoke {:doc "Run a fresh ClojureNative process against the shared smoke namespace"
+         :task (shell (or (System/getenv "JANK") "jank") "--module-path" "smoke" "run-main" "kmetia.smoke")}
+  baseline {:doc "Run the srce and sklop regression suites with local sibling sources"
+            :task (shell "bb" "-cp" "srce/src:srce/test:host/src:sklop/src:sklop/test" "scripts/baseline.bb")}}}
