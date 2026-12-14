@@ -1,0 +1,7 @@
+{
+  "database": "dolt",
+  "backend": "dolt",
+  "dolt_mode": "embedded",
+  "dolt_database": "kmetia",
+  "project_id": "ddba253a-40c3-49db-a738-86ec198b36e1"
+}
